@@ -1,0 +1,33 @@
+@model IEnumerable<Universidade.Application.DTOs.StudentDto>
+
+@{
+    ViewData["Title"] = "Alunos";
+}
+
+<h1>Alunos</h1>
+<p><a asp-action="Create" class="btn btn-primary">Novo Aluno</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Data de Matrícula</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var s in Model)
+{
+    <tr>
+        <td>@s.Name</td>
+        <td>@s.Email</td>
+        <td>@s.EnrollmentDate.ToString("yyyy-MM-dd")</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@s.Id">Editar</a> |
+            <a asp-action="Details" asp-route-id="@s.Id">Detalhes</a> |
+            <a asp-action="Delete" asp-route-id="@s.Id">Excluir</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>
